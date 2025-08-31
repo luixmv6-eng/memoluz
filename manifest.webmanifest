@@ -1,0 +1,12 @@
+{
+  "name": "MemoLuz",
+  "short_name": "MemoLuz",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0b6bcb",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "./MEMOLUX/src/icons/MemoLuz", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recordatorios & Notas</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0b6bcb" />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- iOS PWA (Add to Home Screen) -->
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+</head>
+<body>
+  <header class="app-header">
+    <h1 aria-label="Aplicación de recordatorios y notas">Memoluz💡</h1>
+    <button id="btnInstall" class="btn secondary" hidden>Instalar app</button>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button role="tab" aria-selected="true" class="tab active" data-tab="reminders">Recordatorios</button>
+    <button role="tab" aria-selected="false" class="tab" data-tab="notes">Notas</button>
+    <button id="btnHelp" class="tab help" title="Ver tutorial">❓</button>
+  </nav>
+
+  <main>
+    <!-- ====== RECORDATORIOS ====== -->
+    <section id="view-reminders" class="view active" aria-labelledby="tab-reminders">
+      <form id="reminderForm" class="card" autocomplete="off">
+        <h2 id="formTitle">Nuevo recordatorio</h2>
+        <label>
+          Título
+          <input id="remTitle" name="title" type="text" placeholder="p. ej., Tomar medicinas" required />
+        </label>
+
+        <div class="grid-2">
+          <label>
+            Fecha
+            <input id="remDate" name="date" type="date" required />
+          </label>
+          <label>
+            Hora
+            <input id="remTime" name="time" type="time" required />
+          </label>
+        </div>
+
+        <label>
+          Nota (opcional)
+          <textarea id="remNote" name="note" rows="2" placeholder="Detalles (opcional)"></textarea>
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" id="saveReminderBtn">Guardar</button>
+          <button type="button" class="btn" id="cancelEditBtn" hidden>Cancelar</button>
+        </div>
+
+        <p class="hint">
+          💡 Recibirás una notificación a la hora indicada (si están activadas).
+        </p>
+      </form>
+
+      <section class="list-section">
+        <h3>Próximos</h3>
+        <ul id="upcomingList" class="list"></ul>
+      </section>
+
+      <section class="list-section">
+        <h3>Hechos / Vencidos</h3>
+        <ul id="doneList" class="list"></ul>
+      </section>
+    </section>
+
+    <!-- ====== NOTAS ====== -->
+    <section id="view-notes" class="view" aria-labelledby="tab-notes">
+      <form id="noteForm" class="card" autocomplete="off">
+        <h2>Nueva nota</h2>
+        <label>
+          Escribe tu nota
+          <textarea id="noteText" rows="4" placeholder="Escribe aquí..."></textarea>
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn primary">Guardar nota</button>
+        </div>
+      </form>
+
+      <section class="list-section">
+        <h3>Mis notas</h3>
+        <ul id="notesList" class="list"></ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="notif">
+      <button id="btnEnableNotifications" class="btn secondary">🔔 Activar notificaciones</button>
+      <span id="notifStatus" class="muted" aria-live="polite"></span>
+    </div>
+  </footer>
+
+  <!-- ====== ONBOARDING / TUTORIAL ====== -->
+  <div id="onboarding" class="modal" role="dialog" aria-modal="true" aria-labelledby="obTitle" hidden>
+    <div class="modal-content">
+      <h2 id="obTitle">¡Bienvenido!</h2>
+      <div id="obSlides">
+        <div class="slide active">
+          <p>Esta app te ayuda a recordar lo importante y a guardar notas rápidas.</p>
+          <p>Todo es grande, claro y sencillo. 💙</p>
+        </div>
+        <div class="slide">
+          <p><strong>Recordatorios:</strong> escribe un título, elige fecha y hora, y guarda. Te avisamos a tiempo.</p>
+        </div>
+        <div class="slide">
+          <p><strong>Notificaciones:</strong> toca “Activar notificaciones” y permite “Mostrar”. Así te llegan avisos.</p>
+        </div>
+        <div class="slide">
+          <p><strong>Notas:</strong> anota lo que necesites sin fecha. Todo se guarda automáticamente.</p>
+        </div>
+        <div class="slide">
+          <p><strong>Instalar:</strong> usa el botón “Instalar app” para tenerla en tu celular como una aplicación.</p>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="obSkip" class="btn">Omitir</button>
+        <div class="spacer"></div>
+        <button id="obPrev" class="btn" disabled>Anterior</button>
+        <button id="obNext" class="btn primary">Siguiente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Estado accesible -->
+  <div id="ariaStatus" class="sr-only" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
